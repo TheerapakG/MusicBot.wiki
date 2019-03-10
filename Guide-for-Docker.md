@@ -19,7 +19,7 @@ You can just manipulate file like usual at Mountpoint directory shown by the ins
 
 
 ## If you're using docker on Windows
-This is the hard way. You may noticed that the Mountpoint directory shown is a Linux/UNIX directory.  
+This is the hard way. You may notice that the Mountpoint directory shown is a Linux/UNIX directory.  
 Start bash container using
 `docker run -it -v <Mountpoint>:/mnt bash`  
 change into `/mnt` directory
@@ -46,6 +46,6 @@ For running container again you can use the above command
 
 ![](https://user-images.githubusercontent.com/11155914/54079557-4d2fe400-4311-11e9-9b72-e5f41a4d5a81.jpg)
 
-You can kill container by finding container name and kill it
-`docker container ls`
-`docker kill <CONTAINER NAME>`
+You can kill container by finding the container name and kill it  
+`docker container ls`  
+`docker kill <CONTAINER NAME>`  
