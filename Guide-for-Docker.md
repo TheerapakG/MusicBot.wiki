@@ -27,9 +27,9 @@ Start bash container using
 change into `/mnt` directory
 `cd /mnt`
 Get your bot token by following [[this|https://just-some-bots.github.io/MusicBot/using/configuration/]]  
-Substitute bot_token in options.ini to a temporary file using sed command
+Substitute bot_token in options.ini with your token and save to a temporary file using sed command
 `sed 's/bot_token/<Your Bot Token>/g' /mnt/options.ini > /mnt/options.ini.new`
-See if Token is really changed
+See if token is really changed
 `cat /mnt/options.ini.new`
 
 ![](https://user-images.githubusercontent.com/11155914/54079468-8a937200-430f-11e9-9092-c31ce5b610d5.jpg)
