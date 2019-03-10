@@ -1,7 +1,9 @@
-You can run musicbot docker container in 2 ways
-# 1. mounting config volume using a bind mount: [[here|https://github.com/mdegouw/MusicBot/wiki/Guide-for-Docker]]
+# THIS IS UNOFFICIAL GUIDE. IT MAY OR MAY NOT WORK
 
-# 2. mounting config volume using docker volume:
+You can run musicbot docker container in 2 ways
+## 1. mounting config volume using a bind mount: [[here|https://github.com/mdegouw/MusicBot/wiki/Guide-for-Docker]]
+
+## 2. mounting config volume using docker volume:
 First, run musicbot once to create a config volume  
 `docker run justsomebots/musicbot:master` (in the picture I used review branch instead of the master branch but it's not different)  
 
@@ -14,11 +16,11 @@ Inspect the newly created volume using
 
 ![](https://user-images.githubusercontent.com/11155914/54079370-dba26680-430d-11e9-83f3-e05ea5961ab5.png)
  
-## If you're using docker on Linux
+### If you're using docker on Linux
 You can just manipulate file like usual at Mountpoint directory shown by the inspect command. The directory represents the config folder. Configure like you would do following [[this|https://just-some-bots.github.io/MusicBot/using/configuration/]]. Then, go to the finally section.
 
 
-## If you're using docker on Windows
+### If you're using docker on Windows
 This is the hard way. You may notice that the Mountpoint directory shown is a Linux/UNIX directory.  
 Start bash container using
 `docker run -it -v <Mountpoint>:/mnt bash`  
@@ -39,7 +41,7 @@ After finished, go to the finally section.
 
 ![](https://user-images.githubusercontent.com/11155914/54079490-13aaa900-4310-11e9-88e7-661350059254.jpg)
 
-## Finally
+### Finally
 Run the container mounting volume by using this command
 `docker run -it -v <VOLUME NAME>:/usr/src/musicbot/config justsomebots/musicbot:master`
 For running container again you can use the above command
