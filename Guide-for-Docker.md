@@ -2,8 +2,13 @@
 
 You can run musicbot docker container in 2 ways
 ## 1. mounting config volume using a bind mount: [[here|https://github.com/mdegouw/MusicBot/wiki/Guide-for-Docker]]
+The downside of this method is that you need to rebuild docker image each time there's a new version (Actually you can not rebuild but by using the above guide you need to).  
+The upside is that it's not that complicated to update config.
 
 ## 2. mounting config volume using docker volume:
+The downside of this method is that it's somewhat difficult to change the config.  
+However, you can just `docker pull` and go when there's a new update.
+
 First, run musicbot once to create a config volume  
 `docker run justsomebots/musicbot:master` (in the picture I used review branch instead of the master branch but it's not different)  
 
@@ -51,6 +56,8 @@ After finished, go to the finally section.
 Run the container mounting volume by using this command  
 `docker run -it -v <VOLUME NAME>:/usr/src/musicbot/config justsomebots/musicbot:master`  
 For running container again you can use the above command  
+passing `-update` will update dependencies of the bot  
+`docker run -it -v <VOLUME NAME>:/usr/src/musicbot/config justsomebots/musicbot:master -update`  
 
 ![](https://user-images.githubusercontent.com/11155914/54079557-4d2fe400-4311-11e9-9b72-e5f41a4d5a81.jpg)
 
