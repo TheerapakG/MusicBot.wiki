@@ -1,13 +1,17 @@
 # THIS IS UNOFFICIAL GUIDE. IT MAY OR MAY NOT WORK
 
 You can run musicbot docker container in 2 ways
+
+|                                    Method|                                                Pros/Cons|
+|------------------------------------------|---------------------------------------------------------|
+| mounting config volume using a bind mount|+ updating config is easy                                |
+|                                          |-- need to rebuild docker image (if follow given guide)  |
+|mounting config volume using docker volume|+ can just `docker pull` and go when there's a new update|
+|                                          |-- it's somewhat difficult to change the config          |
+
 ## 1. mounting config volume using a bind mount: [[here|https://github.com/mdegouw/MusicBot/wiki/Guide-for-Docker]]
-The downside of this method is that you need to rebuild docker image each time there's a new version (Actually you can not rebuild but by using the above guide you need to).  
-The upside is that it's not that complicated to update config.
 
 ## 2. mounting config volume using docker volume:
-The downside of this method is that it's somewhat difficult to change the config.  
-However, you can just `docker pull` and go when there's a new update.
 
 First, run musicbot once to create a config volume  
 `docker run justsomebots/musicbot:master` (in the picture I used review branch instead of the master branch but it's not different)  
